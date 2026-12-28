@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Qusyairi | Portfolio</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px;background:#071426}
+  body{min-height:100vh;background:linear-gradient(180deg,#071426,#0a2a4a) fixed;color:#AAB8C8;font-family:Arial,sans-serif;line-height:1.7}
+  body::before,body::after{content:"";position:fixed;left:0;right:0;bottom:0;z-index:-1;background-repeat:repeat-x;background-size:1200px 100%}
+  body::before{height:45vh;animation:ombak 18s linear infinite;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath d='M0 100Q150 30 300 100T600 100T900 100T1200 100V300H0Z' fill='%23006b99' fill-opacity='.45'/%3E%3C/svg%3E")}
+  body::after{height:30vh;animation:ombak 11s linear infinite reverse;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath d='M0 100Q150 170 300 100T600 100T900 100T1200 100V300H0Z' fill='%2300e5ff' fill-opacity='.22'/%3E%3C/svg%3E")}
+  @keyframes ombak{to{background-position-x:1200px}}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{color:#fff;line-height:1.25;margin-bottom:10px}
+  .nav{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 6%;background:#0b1c33}
+  .logo b{background:#00E5FF;color:#071426;padding:8px 10px;border-radius:50%;margin-right:8px}
+  .menu{display:flex;gap:20px}
+  .burger{display:none;background:none;border:0;color:#00E5FF;font-size:1.6rem}
+  section{max-width:1000px;margin:auto;padding:60px 22px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;align-items:center}
+  .label{color:#00E5FF;font-weight:bold}
+  h1{font-size:clamp(2.2rem,7vw,3.6rem)}
+  .btn{display:inline-block;margin-top:16px;padding:11px 22px;border-radius:30px;background:#00E5FF;color:#071426;font-weight:bold}
+  .inisial{width:220px;height:220px;margin:auto;display:grid;place-items:center;border-radius:50%;border:5px solid #00E5FF;background:#142B45;box-shadow:0 0 30px #00E5FF66;font-size:4rem;font-weight:bold;color:#00E5FF}
+  .card{background:#142B45;border-radius:18px;padding:22px;transition:.3s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 0 20px #00E5FF55}
+  .bar{height:8px;background:#071426;border-radius:8px;margin-bottom:12px}
+  .bar i{display:block;height:100%;background:#00E5FF;border-radius:8px;animation:isi 2s both}
+  @keyframes isi{from{width:0}}
+  .wa{position:fixed;right:18px;bottom:18px;background:#00E5FF;color:#071426;padding:12px 18px;border-radius:30px;font-weight:bold}
+  footer{text-align:center;padding:30px 20px 90px}
+  @media(max-width:700px){
+    .burger{display:block}
+    .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:18px 6%;background:#0b1c33}
+    .menu.buka{display:flex}
+  }
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+  /* ===== ANIMASI BINTANG ===== */
+  .bintang,.jatuh{position:fixed;z-index:-1;pointer-events:none}
+  .bintang{border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #00E5FF99;animation:kelip ease-in-out infinite alternate}
+  .jatuh{width:130px;height:2px;background:linear-gradient(90deg,#fff,transparent);transform:rotate(-35deg);opacity:0;animation:meteor 7s linear infinite}
+  @keyframes kelip{from{opacity:.15;transform:scale(.6)}to{opacity:1;transform:scale(1.3)}}
+  @keyframes meteor{0%{opacity:0;translate:0 0}3%{opacity:1}18%{opacity:0;translate:-420px 294px}100%{opacity:0;translate:-420px 294px}}
+  @media(prefers-reduced-motion:reduce){.jatuh{display:none}}
+
+  /* ===== LATAR BELAKANG LANGIT MALAM ===== */
+  html{background:#030718}
+  body{background:radial-gradient(ellipse at 20% 30%,#4b2a8a66,transparent 55%),radial-gradient(ellipse at 85% 65%,#006b9966,transparent 55%),linear-gradient(180deg,#030718,#0b1640 65%,#17255a) fixed}
+  body::before{height:42vh;animation:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath d='M0 230L200 80L370 210L580 40L800 220L990 110L1200 230V300H0Z' fill='%230a1030' fill-opacity='.85'/%3E%3C/svg%3E")}
+  body::after{left:auto;right:8vw;top:90px;bottom:auto;width:80px;height:80px;border-radius:50%;background:none;box-shadow:-18px 14px 0 0 #fff3c4;filter:drop-shadow(0 0 18px #fff3c4aa);animation:bulan 6s ease-in-out infinite alternate}
+  @keyframes bulan{to{transform:translateY(14px)}}
+
+  /* ===== TEMA LUAR ANGKASA ===== */
+  html{background:#02030d}
+  body{background:radial-gradient(ellipse at 15% 25%,#5b2a9a66,transparent 50%),radial-gradient(ellipse at 80% 75%,#0a6b8a55,transparent 55%),#02030d;background-attachment:fixed}
+  body::before{left:-12vw;right:auto;bottom:-22vw;width:55vw;height:55vw;border-radius:50%;animation:none;background:radial-gradient(circle at 65% 30%,#5fd0ff,#1c4f9c 40%,#08122f 72%);box-shadow:0 0 60px #4ab8ff88}
+  body::after{right:7vw;top:100px;width:90px;height:90px;box-shadow:0 0 35px #ffb86b88;filter:none;background:linear-gradient(160deg,#ffd9a0,#e0763c 55%,#6d2c2c)}
+  .cincin{position:fixed;z-index:-1;pointer-events:none;right:calc(7vw - 30px);top:134px;width:150px;height:30px;border-radius:50%;border:4px solid #ffe0b0aa;border-top-color:transparent;transform:rotate(-15deg)}
+  .roket{position:fixed;z-index:1;pointer-events:none;left:-60px;bottom:10%;font-size:2.4rem;animation:terbangRoket 14s linear infinite}
+  .nav{background:#070a1cf2;border-bottom:1px solid #7b5cff}
+  .card{background:#0e1230cc;border:1px solid #7b5cff66;backdrop-filter:blur(6px)}
+  .card:hover{box-shadow:0 0 28px #7b5cffaa}
+  .logo b,.btn,.wa{background:linear-gradient(120deg,#00e5ff,#9d7bff)}
+  .inisial{animation:apung 5s ease-in-out infinite}
+  @keyframes apung{50%{transform:translateY(-16px) rotate(4deg)}}
+  @keyframes terbangRoket{0%{transform:translate(0,0)}60%,100%{transform:translate(120vw,-85vh)}}
+  @media(prefers-reduced-motion:reduce){.roket{display:none}}
+
+  /* ===== AURORA NORWEGIA ===== */
+  html{background:#020b18}
+  body{background:linear-gradient(180deg,#020b18,#06223a 60%,#0d3b4f) fixed}
+  body::before{left:0;right:0;bottom:0;width:auto;height:48vh;border-radius:0;box-shadow:none;animation:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 230L150 70L270 190L430 30L620 220L780 90L930 200L1070 60L1200 180V300H0Z' fill='%23101c33' fill-opacity='1'/%3E%3Cpath d='M112 111L150 70L190 110L165 103L150 118L135 103ZM382 76L430 30L480 80L450 70L432 92L412 72ZM742 123L780 90L818 123L795 116L780 132L764 116ZM1028 98L1070 60L1112 96L1088 90L1072 108L1052 90Z' fill='%23dfefff' fill-opacity='.9'/%3E%3Cpath d='M0 235H1200V300H0Z' fill='%23082033' fill-opacity='1'/%3E%3Cpath d='M60 248H340M520 262H880M200 280H700' fill='%23000000' fill-opacity='0'/%3E%3Crect x='150' y='248' width='200' height='3' fill='%232fe6a5'/%3E%3Crect x='560' y='265' width='260' height='2' fill='%234ab8ff'/%3E%3Crect x='330' y='282' width='180' height='2' fill='%232fe6a5'/%3E%3Crect x='900' y='212' width='46' height='26' fill='%23a8322d'/%3E%3Cpath d='M894 214L923 192L952 214Z' fill='%23eef6ff' fill-opacity='1'/%3E%3Crect x='912' y='220' width='10' height='9' fill='%23ffd36b'/%3E%3C/svg%3E") center bottom/cover no-repeat}
+  body::after,.cincin,.roket{display:none}
+  .aurora{position:fixed;left:-25%;right:-25%;top:-10%;height:70vh;z-index:-2;pointer-events:none;filter:blur(28px);mix-blend-mode:screen;background:repeating-linear-gradient(100deg,transparent 0 6%,#2fffa855 10%,#19d3c566 14%,transparent 20%,#8a5cff44 26%,transparent 32%);-webkit-mask-image:linear-gradient(transparent,#000 35%,transparent);mask-image:linear-gradient(transparent,#000 35%,transparent);animation:aurora 14s ease-in-out infinite alternate}
+  .aurora.dua{top:0;opacity:.7;animation-duration:9s;animation-direction:alternate-reverse}
+  @keyframes aurora{from{transform:translateX(-8%) skewX(-12deg) scaleY(.85)}to{transform:translateX(8%) skewX(14deg) scaleY(1.2)}}
+  .nav{border-bottom-color:#2fe6a5}
+  .card{background:#07172acc;border-color:#2fe6a555}
+  .card:hover{box-shadow:0 0 28px #2fe6a588}
+
+  /* ===== ANIMASI TAMBAHAN ===== */
+  .salju{position:fixed;top:-10px;z-index:1;border-radius:50%;background:#fff;opacity:.8;pointer-events:none;animation:salju linear infinite}
+  @keyframes salju{to{transform:translate(50px,105vh)}}
+  h1{animation:pendar 3s ease-in-out infinite alternate}
+  @keyframes pendar{from{text-shadow:0 0 6px #2fe6a5}to{text-shadow:0 0 28px #2fe6a5,0 0 50px #8a5cff}}
+  .btn{animation:denyut 2s ease-in-out infinite}
+  @keyframes denyut{50%{transform:scale(1.07)}}
+  .js section:not(#beranda){opacity:0;transform:translateY(50px);transition:1s ease}
+  .js section.tampil:not(#beranda){opacity:1;transform:none}
+  .js .bar i{animation:none;transform:scaleX(0);transform-origin:left;transition:transform 1.8s ease .4s}
+  .js .tampil .bar i{transform:scaleX(1)}
+  @media(prefers-reduced-motion:reduce){.salju{display:none}.js section:not(#beranda){opacity:1;transform:none}.js .bar i{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#beranda"><b>MQ</b>Muhammad Qusyairi</a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <nav class="menu" id="menu">
+    <a href="#beranda">Beranda</a><a href="#tentang">Profil</a><a href="#latar">Sekolah</a><a href="#kontak">Kontak</a>
+  </nav>
+</header>
+
+<section id="beranda" class="grid">
+  <div>
+    <p class="label">Halo, selamat datang!</p>
+    <h1>Muhammad Qusyairi</h1>
+    <p>Mahasiswa Ilmu Komputer</p>
+    <a class="btn" href="#tentang">Siapa Saya</a>
+  </div>
+  <div class="inisial">MQ</div>
+</section>
+
+<section id="tentang">
+  <h2>Siapa Saya?</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Cerita Singkat</h3>
+      <p>Halo, saya Muhammad Qusyairi, mahasiswa Ilmu Komputer. Saya senang menjelajahi tempat baru dan menikmati berbagai cerita melalui film.</p>
+      <p>Hobi: jalan-jalan dan menonton film</p>
+    </div>
+    <div class="card">
+      <h3>Kemampuan</h3>
+      HTML 5%<div class="bar"><i style="width:5%"></i></div>
+      CSS 5%<div class="bar"><i style="width:5%"></i></div>
+      Microsoft Word 50%<div class="bar"><i style="width:50%"></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="latar">
+  <h2>Latar Belakang Sekolah</h2>
+  <div class="grid">
+    <div class="card"><h3>🏫 SMK Ummul Ayman 2</h3><p>2023-2026</p></div>
+    <div class="card"><h3>🎓 Institut Ilmu Kesehatan dan Teknologi Nurdin Abdurrahman</h3><p>Sekarang</p></div>
+  </div>
+</section>
+
+<section id="kontak">
+  <h2>Ayo Terhubung</h2>
+  <div class="card">
+    <p>Gmail: <a href="mailto:muhammadqusyairi2008@gmail.com">muhammadqusyairi2008@gmail.com</a></p>
+    <p>WhatsApp: <a href="https://wa.me/6285385195846">085385195846</a></p>
+     </div>
+</section>
+
+<footer>© 2026 <b>Muhammad Qusyairi</b></footer>
+<a class="wa" href="https://wa.me/6285385195846">WA</a>
+
+<script>
+  const menu = document.getElementById("menu");
+  document.getElementById("burger").onclick = () => menu.classList.toggle("buka");
+  menu.onclick = () => menu.classList.remove("buka");
+
+  function buat(kelas, gaya) {
+    const e = document.createElement("i");
+    e.className = kelas;
+    e.style.cssText = gaya;
+    document.body.appendChild(e);
+  }
+  for (let i = 0; i < 80; i++) {
+    const s = 1 + Math.random() * 3;
+    buat("bintang", `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${s}px;height:${s}px;animation-duration:${1 + Math.random() * 3}s;animation-delay:${-Math.random() * 4}s`);
+  }
+  for (let i = 0; i < 3; i++) {
+    buat("jatuh", `left:${45 + Math.random() * 55}%;top:${Math.random() * 40}%;animation-delay:${i * 2.4}s`);
+  }
+
+  const cincin = document.createElement("i");
+  cincin.className = "cincin";
+  const roket = document.createElement("span");
+  roket.className = "roket";
+  roket.textContent = "🚀";
+  document.body.append(cincin, roket);
+
+  for (const kelas of ["aurora", "aurora dua"]) {
+    const a = document.createElement("div");
+    a.className = kelas;
+    document.body.appendChild(a);
+  }
+
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement("i");
+    const u = 2 + Math.random() * 4;
+    s.className = "salju";
+    s.style.cssText = `left:${Math.random() * 100}%;width:${u}px;height:${u}px;animation-duration:${7 + Math.random() * 10}s;animation-delay:${-Math.random() * 15}s`;
+    document.body.appendChild(s);
+  }
+  if ("IntersectionObserver" in window) {
+    document.documentElement.classList.add("js");
+    const amati = new IntersectionObserver(daftar => daftar.forEach(d => {
+      if (d.isIntersecting) d.target.classList.add("tampil");
+    }), { threshold: 0.1 });
+    document.querySelectorAll("section").forEach(s => amati.observe(s));
+  }
+</script>
+</body>
+</html>
